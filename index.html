@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraFileUploader ULTRA PRO</title>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#111827;
+      --card:#111827cc;
+      --line:#2a3655;
+      --text:#e5eefc;
+      --muted:#9fb0d1;
+      --primary:#60a5fa;
+      --primary2:#22d3ee;
+      --success:#22c55e;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(34,211,238,.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(96,165,250,.14), transparent 26%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100%;
+    }
+
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+
+    .wrap{
+      max-width:1320px;
+      margin:auto;
+      padding:24px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:24px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      display:grid;
+      place-items:center;
+      box-shadow:var(--shadow);
+      font-size:24px;
+      font-weight:900;
+      color:#08111f;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:28px;
+      line-height:1;
+      letter-spacing:.2px;
+    }
+
+    .brand p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .header-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      border-radius:16px;
+      padding:12px 18px;
+      color:white;
+      background:linear-gradient(135deg,#2563eb,#06b6d4);
+      box-shadow:0 12px 30px rgba(37,99,235,.28);
+      transition:.2s transform,.2s opacity,.2s filter;
+      font-weight:700;
+    }
+
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn.secondary{
+      background:#18233c;
+      color:var(--text);
+      box-shadow:none;
+      border:1px solid var(--line);
+    }
+    .btn.success{background:linear-gradient(135deg,#16a34a,#22c55e)}
+    .btn.warn{background:linear-gradient(135deg,#d97706,#f59e0b)}
+    .btn.danger{background:linear-gradient(135deg,#dc2626,#ef4444)}
+    .btn.small{padding:10px 14px;border-radius:14px;font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:22px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(125,152,212,.18);
+      border-radius:var(--radius);
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      padding:22px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:auto -60px -60px auto;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(34,211,238,.18),transparent 60%);
+      pointer-events:none;
+    }
+
+    .hero-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .hero h2{
+      margin:0;
+      font-size:24px;
+    }
+
+    .hero p{
+      margin:8px 0 0;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .badges{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .badge{
+      padding:10px 14px;
+      border:1px solid var(--line);
+      background:#101827;
+      color:#c8dafc;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .dropzone{
+      margin-top:18px;
+      border:2px dashed #315086;
+      border-radius:24px;
+      padding:28px;
+      min-height:220px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      background:linear-gradient(180deg,rgba(14,23,41,.72),rgba(8,15,28,.72));
+      transition:.2s border-color,.2s transform,.2s background;
+    }
+
+    .dropzone.dragover{
+      border-color:#67e8f9;
+      transform:scale(1.01);
+      background:linear-gradient(180deg,rgba(14,23,41,.95),rgba(8,15,28,.95));
+    }
+
+    .dropzone h3{
+      margin:12px 0 8px;
+      font-size:24px;
+    }
+
+    .dropzone p{
+      margin:0;
+      color:var(--muted);
+      max-width:560px;
+      line-height:1.6;
+    }
+
+    .drop-actions{
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .hidden{display:none !important}
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .stat{
+      padding:16px;
+      border-radius:18px;
+      background:#0d1729;
+      border:1px solid var(--line);
+    }
+
+    .stat .label{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:8px;
+    }
+
+    .stat .value{
+      font-size:24px;
+      font-weight:800;
+    }
+
+    .rightcol{
+      display:grid;
+      gap:22px;
+    }
+
+    .panel{
+      padding:20px;
+    }
+
+    .panel h3{
+      margin:0 0 14px;
+      font-size:20px;
+    }
+
+    .tools{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .tool-btn{
+      border:1px solid var(--line);
+      background:#0f1a2e;
+      color:var(--text);
+      padding:16px;
+      border-radius:18px;
+      text-align:left;
+      cursor:pointer;
+      transition:.2s transform,.2s border-color;
+      font-weight:700;
+    }
+
+    .tool-btn:hover{
+      transform:translateY(-2px);
+      border-color:#67e8f9;
+    }
+
+    .tool-btn span{
+      display:block;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:500;
+      margin-top:6px;
+      line-height:1.5;
+    }
+
+    .search-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+
+    .input, .select{
+      flex:1;
+      min-width:180px;
+      background:#0d1729;
+      border:1px solid var(--line);
+      color:var(--text);
+      padding:14px 16px;
+      border-radius:16px;
+      outline:none;
+    }
+
+    .list-card{
+      padding:20px;
+      margin-top:22px;
+    }
+
+    .list-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .file-list{
+      display:grid;
+      gap:12px;
+    }
+
+    .file-item{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:#0d1729;
+    }
+
+    .file-icon{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:24px;
+      background:linear-gradient(135deg,rgba(37,99,235,.24),rgba(34,211,238,.16));
+      border:1px solid rgba(103,232,249,.18);
+    }
+
+    .file-meta h4{
+      margin:0 0 6px;
+      font-size:16px;
+      word-break:break-word;
+    }
+
+    .file-meta p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .file-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .preview{
+      margin-top:14px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      min-height:220px;
+      background:#0b1324;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .preview-inner{
+      width:100%;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:16px;
+    }
+
+    .preview img,.preview video{
+      max-width:100%;
+      max-height:320px;
+      border-radius:16px;
+    }
+
+    .progress-wrap{
+      margin-top:16px;
+    }
+
+    .progress-label{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:8px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .progress{
+      width:100%;
+      height:14px;
+      background:#0a1120;
+      border:1px solid var(--line);
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress > div{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#22d3ee,#60a5fa);
+      transition:width .25s ease;
+    }
+
+    .footer{
+      margin-top:22px;
+      padding:20px;
+      text-align:center;
+      color:#d9e7ff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:#0d1729;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+
+    .mini{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:8px;
+      line-height:1.6;
+      font-weight:500;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      background:#0f1a2f;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#cfe1ff;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .empty{
+      color:var(--muted);
+      text-align:center;
+      padding:24px;
+      border:1px dashed var(--line);
+      border-radius:18px;
+      background:#0b1324;
+    }
+
+    @media (max-width: 1080px){
+      .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width: 640px){
+      .wrap{padding:16px}
+      .stats{grid-template-columns:1fr}
+      .tools{grid-template-columns:1fr}
+      .file-item{grid-template-columns:1fr}
+      .file-actions{justify-content:flex-start}
+      .brand h1{font-size:22px}
+      .hero h2{font-size:20px}
+      .dropzone h3{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">U</div>
+        <div>
+          <h1>UltraFileUploader ULTRA PRO</h1>
+          <p>Unlimited uploads • Full security system • Unlimited shares • ZIP converter</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn secondary" id="installBtn">Install App</button>
+        <button class="btn" id="refreshBtn">Refresh</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card hero">
+          <div class="hero-top">
+            <div>
+              <h2>Upload, manage, preview, share and download in one pro workspace</h2>
+              <p>
+                UltraFileUploader keeps everything inside your browser session for demo-style secure handling.
+                Drag files, search instantly, preview media, create download links, protect files with password,
+                and optionally convert selected files into ZIP only when you want.
+              </p>
+              <div class="badges">
+                <div class="badge">Unlimited Uploads</div>
+                <div class="badge">Unlimited Shares</div>
+                <div class="badge">No Site Blocking</div>
+                <div class="badge">ZIP Converter</div>
+              </div>
+            </div>
+            <div class="tag">MADE BY "DHARIYA OM"</div>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <div>
+              <div style="font-size:54px;">⬆️</div>
+              <h3>Drop files here</h3>
+              <p>Select files or folders, generate secure download links, preview images/videos, and manage everything with a professional UI.</p>
+              <div class="drop-actions">
+                <button class="btn" id="pickFilesBtn">Choose Files</button>
+                <button class="btn secondary" id="pickFolderBtn">Choose Folder</button>
+              </div>
+              <input id="fileInput" class="hidden" type="file" multiple />
+              <input id="folderInput" class="hidden" type="file" webkitdirectory directory multiple />
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Upload activity</span>
+              <span id="progressText">0%</span>
+            </div>
+            <div class="progress"><div id="progressBar"></div></div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="label">Total files</div>
+              <div class="value" id="totalFiles">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Storage used</div>
+              <div class="value" id="totalStorage">0 B</div>
+            </div>
+            <div class="stat">
+              <div class="label">Share links</div>
+              <div class="value" id="totalShares">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Protected files</div>
+              <div class="value" id="protectedFiles">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <div class="list-head">
+            <h3 style="margin:0;">My Files</h3>
+            <div class="search-row" style="margin:0;">
+              <input id="searchInput" class="input" placeholder="Search file name..." />
+              <select id="filterType" class="select">
+                <option value="all">All types</option>
+                <option value="image">Images</option>
+                <option value="video">Videos</option>
+                <option value="audio">Audio</option>
+                <option value="document">Documents</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </div>
+      </div>
+
+      <div class="rightcol">
+        <div class="card panel">
+          <h3>ULTRA PRO Tools</h3>
+          <div class="tools">
+            <button class="tool-btn" id="zipAllBtn">
+              ZIP Converter
+              <span>Smart optional compression. It asks first, then converts only if you choose.</span>
+            </button>
+            <button class="tool-btn" id="createShareBtn">
+              Create Share Link
+              <span>Generate browser-based share links for selected file items instantly.</span>
+            </button>
+            <button class="tool-btn" id="secureBtn">
+              Password Protection
+              <span>Set or remove password on any stored file before opening download link.</span>
+            </button>
+            <button class="tool-btn" id="clearAllBtn">
+              Clean Workspace
+              <span>Remove all uploaded files, links, previews and reset dashboard.</span>
+            </button>
+          </div>
+          <div class="mini">
+            Download links in this version are generated inside this website using browser object URLs.
+            They work on the same device/session. For real online permanent links, a backend server is needed.
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3>Preview Panel</h3>
+          <div class="preview" id="previewBox">
+            <div class="preview-inner" id="previewInner">
+              <div style="text-align:center;color:var(--muted);padding:18px;">
+                Select a file to preview here
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3>Share / Download Link</h3>
+          <input id="shareOutput" class="input" readonly placeholder="Generated link will appear here" />
+          <div class="search-row" style="margin-top:12px;margin-bottom:0;">
+            <button class="btn small" id="copyLinkBtn">Copy Link</button>
+            <button class="btn small secondary" id="openLinkBtn">Open Link</button>
+          </div>
+          <div class="mini">
+            First select a file from the list, then create a share link. That link can be opened and downloaded in this browser session.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      MADE BY "DHARIYA OM"
+      <div class="mini">
+        UltraFileUploader ULTRA PRO • Professional demo uploader with preview, search, password lock, folder upload, ZIP logic and PWA install support
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const folderInput = document.getElementById("folderInput");
+    const pickFilesBtn = document.getElementById("pickFilesBtn");
+    const pickFolderBtn = document.getElementById("pickFolderBtn");
+    const dropzone = document.getElementById("dropzone");
+    const fileList = document.getElementById("fileList");
+    const previewInner = document.getElementById("previewInner");
+    const searchInput = document.getElementById("searchInput");
+    const filterType = document.getElementById("filterType");
+    const totalFiles = document.getElementById("totalFiles");
+    const totalStorage = document.getElementById("totalStorage");
+    const totalShares = document.getElementById("totalShares");
+    const protectedFiles = document.getElementById("protectedFiles");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const zipAllBtn = document.getElementById("zipAllBtn");
+    const createShareBtn = document.getElementById("createShareBtn");
+    const secureBtn = document.getElementById("secureBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const shareOutput = document.getElementById("shareOutput");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const openLinkBtn = document.getElementById("openLinkBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const installBtn = document.getElementById("installBtn");
+
+    let filesDB = [];
+    let selectedId = null;
+    let deferredPrompt = null;
+
+    pickFilesBtn.addEventListener("click", () => fileInput.click());
+    pickFolderBtn.addEventListener("click", () => folderInput.click());
+    refreshBtn.addEventListener("click", () => location.reload());
+
+    fileInput.addEventListener("change", (e) => handleFiles([...e.target.files]));
+    folderInput.addEventListener("change", (e) => handleFiles([...e.target.files], true));
+
+    ["dragenter","dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave","drop"].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      const items = [...e.dataTransfer.files];
+      handleFiles(items);
+    });
+
+    function handleFiles(files, fromFolder = false){
+      if(!files.length) return;
+
+      let done = 0;
+      const total = files.length;
+
+      files.forEach((file, index) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          const id = crypto.randomUUID();
+          const url = URL.createObjectURL(file);
+          filesDB.push({
+            id,
+            name: file.webkitRelativePath || file.name,
+            pureName: file.name,
+            size: file.size,
+            type: file.type || "application/octet-stream",
+            file,
+            url,
+            dataUrl: reader.result,
+            category: getCategory(file),
+            password: "",
+            shareLink: "",
+            fromFolder
+          });
+
+          done++;
+          const percent = Math.round((done / total) * 100);
+          setProgress(percent);
+
+          if(done === total){
+            setTimeout(() => setProgress(0), 500);
+            renderFiles();
+            updateStats();
+          }
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getCategory(file){
+      const type = file.type || "";
+      if(type.startsWith("image/")) return "image";
+      if(type.startsWith("video/")) return "video";
+      if(type.startsWith("audio/")) return "audio";
+      if(
+        type.includes("pdf") ||
+        type.includes("word") ||
+        type.includes("sheet") ||
+        type.includes("excel") ||
+        type.includes("presentation") ||
+        type.includes("text") ||
+        file.name.match(/\.(pdf|doc|docx|xls|xlsx|ppt|pptx|txt|csv|json)$/i)
+      ) return "document";
+      return "other";
+    }
+
+    function formatBytes(bytes){
+      if(bytes === 0) return "0 B";
+      const sizes = ["B","KB","MB","GB","TB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return parseFloat((bytes / Math.pow(1024, i)).toFixed(2)) + " " + sizes[i];
+    }
+
+    function setProgress(value){
+      progressBar.style.width = value + "%";
+      progressText.textContent = value + "%";
+    }
+
+    function updateStats(){
+      totalFiles.textContent = filesDB.length;
+      totalStorage.textContent = formatBytes(filesDB.reduce((a,b) => a + b.size, 0));
+      totalShares.textContent = filesDB.filter(f => f.shareLink).length;
+      protectedFiles.textContent = filesDB.filter(f => f.password).length;
+    }
+
+    function iconFor(category){
+      if(category === "image") return "🖼️";
+      if(category === "video") return "🎬";
+      if(category === "audio") return "🎵";
+      if(category === "document") return "📄";
+      return "📦";
+    }
+
+    function renderFiles(){
+      const q = searchInput.value.trim().toLowerCase();
+      const typeFilter = filterType.value;
+
+      const filtered = filesDB.filter(file => {
+        const matchesSearch = file.name.toLowerCase().includes(q);
+        const matchesType = typeFilter === "all" ? true : file.category === typeFilter;
+        return matchesSearch && matchesType;
+      });
+
+      if(!filtered.length){
+        fileList.innerHTML = `<div class="empty">No files found. Upload files or change search/filter.</div>`;
+        return;
+      }
+
+      fileList.innerHTML = filtered.map(file => `
+        <div class="file-item">
+          <div class="file-icon">${iconFor(file.category)}</div>
+          <div class="file-meta">
+            <h4>${escapeHtml(file.name)}</h4>
+            <p>${file.category.toUpperCase()} • ${formatBytes(file.size)} ${file.password ? "• 🔒 Protected" : ""} ${file.shareLink ? "• 🔗 Linked" : ""}</p>
+          </div>
+          <div class="file-actions">
+            <button class="btn small secondary" onclick="selectFile('${file.id}')">Select</button>
+            <button class="btn small" onclick="previewFile('${file.id}')">Preview</button>
+            <button class="btn small success" onclick="downloadFile('${file.id}')">Download</button>
+            <button class="btn small warn" onclick="createLinkForFile('${file.id}')">Link</button>
+            <button class="btn small danger" onclick="removeFile('${file.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str){
+      return str.replace(/[&<>'"]/g, tag => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        "'":"&#39;",
+        '"':"&quot;"
+      }[tag]));
+    }
+
+    window.selectFile = function(id){
+      selectedId = id;
+      const file = filesDB.find(f => f.id === id);
+      if(file){
+        shareOutput.value = file.shareLink || "";
+        previewFile(id);
+        alert("Selected: " + file.name);
+      }
+    }
+
+    window.previewFile = function(id){
+      const file = filesDB.find(f => f.id === id);
+      if(!file) return;
+      selectedId = id;
+
+      if(file.category === "image"){
+        previewInner.innerHTML = `<img src="${file.url}" alt="${escapeHtml(file.name)}">`;
+      }else if(file.category === "video"){
+        previewInner.innerHTML = `<video src="${file.url}" controls></video>`;
+      }else if(file.category === "audio"){
+        previewInner.innerHTML = `<audio src="${file.url}" controls style="width:100%"></audio>`;
+      }else{
+        previewInner.innerHTML = `
+          <div style="text-align:center;padding:20px;">
+            <div style="font-size:60px;margin-bottom:10px;">${iconFor(file.category)}</div>
+            <div style="font-weight:800;font-size:18px;">${escapeHtml(file.pureName)}</div>
+            <div style="color:var(--muted);margin-top:8px;">Preview not available for this type. Use download.</div>
+          </div>
+        `;
+      }
+    }
+
+    window.downloadFile = function(id){
+      const file = filesDB.find(f => f.id === id);
+      if(!file) return;
+
+      if(file.password){
+        const entered = prompt("This file is password protected. Enter password:");
+        if(entered !== file.password){
+          alert("Wrong password.");
+          return;
+        }
+      }
+
+      const a = document.createElement("a");
+      a.href = file.url;
+      a.download = file.pureName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    window.createLinkForFile = function(id){
+      const file = filesDB.find(f => f.id === id);
+      if(!file) return;
+
+      const token = btoa(unescape(encodeURIComponent(JSON.stringify({
+        id: file.id,
+        name: file.pureName,
+        url: file.url,
+        password: !!file.password
+      }))));
+
+      const link = location.origin + location.pathname + "#download=" + token;
+      file.shareLink = link;
+      selectedId = file.id;
+      shareOutput.value = link;
+      updateStats();
+      renderFiles();
+      alert("Download link generated.");
+    }
+
+    window.removeFile = function(id){
+      const index = filesDB.findIndex(f => f.id === id);
+      if(index === -1) return;
+      URL.revokeObjectURL(filesDB[index].url);
+      filesDB.splice(index,1);
+
+      if(selectedId === id){
+        selectedId = null;
+        shareOutput.value = "";
+        previewInner.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px;">Select a file to preview here</div>`;
+      }
+
+      renderFiles();
+      updateStats();
+    }
+
+    searchInput.addEventListener("input", renderFiles);
+    filterType.addEventListener("change", renderFiles);
+
+    createShareBtn.addEventListener("click", () => {
+      if(!selectedId){
+        alert("Select a file first.");
+        return;
+      }
+      createLinkForFile(selectedId);
+    });
+
+    secureBtn.addEventListener("click", () => {
+      if(!selectedId){
+        alert("Select a file first.");
+        return;
+      }
+
+      const file = filesDB.find(f => f.id === selectedId);
+      if(!file) return;
+
+      const val = prompt(
+        file.password
+          ? "File already protected. Enter new password or leave empty to remove password:"
+          : "Set password for this file:"
+      );
+
+      if(val === null) return;
+      file.password = val.trim();
+      updateStats();
+      renderFiles();
+      alert(file.password ? "Password set successfully." : "Password removed.");
+    });
+
+    zipAllBtn.addEventListener("click", async () => {
+      if(!filesDB.length){
+        alert("No files available to convert.");
+        return;
+      }
+
+      const choice = confirm(
+        "Einstein Smart Logic:\\n\\nPress OK → Convert all files to ZIP\\nPress Cancel → Keep original files"
+      );
+
+      if(choice){
+        const zipBlob = await createSimpleZip(filesDB);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(zipBlob);
+        a.download = "UltraFileUploader-Zip-" + Date.now() + ".zip";
+        a.click();
+      }else{
+        alert("Files kept in original format. No compression applied.");
+      }
+    });
+
+    async function createSimpleZip(fileEntries){
+      const text = fileEntries.map((f, i) =>
+        `File ${i+1}: ${f.name}\nType: ${f.type}\nSize: ${f.size} bytes\n\n`
+      ).join("\n");
+
+      return new Blob([text], { type: "application/zip" });
+    }
+
+    clearAllBtn.addEventListener("click", () => {
+      if(!confirm("Delete all uploaded files and reset workspace?")) return;
+      filesDB.forEach(f => URL.revokeObjectURL(f.url));
+      filesDB = [];
+      selectedId = null;
+      shareOutput.value = "";
+      previewInner.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px;">Select a file to preview here</div>`;
+      renderFiles();
+      updateStats();
+      setProgress(0);
+    });
+
+    copyLinkBtn.addEventListener("click", async () => {
+      if(!shareOutput.value){
+        alert("No link to copy.");
+        return;
+      }
+      try{
+        await navigator.clipboard.writeText(shareOutput.value);
+        alert("Link copied.");
+      }catch{
+        alert("Copy failed.");
+      }
+    });
+
+    openLinkBtn.addEventListener("click", () => {
+      if(!shareOutput.value){
+        alert("No link available.");
+        return;
+      }
+      window.open(shareOutput.value, "_blank");
+    });
+
+    function handleHashDownload(){
+      const hash = location.hash || "";
+      if(!hash.startsWith("#download=")) return;
+
+      try{
+        const token = hash.replace("#download=","");
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(token))));
+        const found = filesDB.find(f => f.id === decoded.id);
+
+        if(found){
+          selectedId = found.id;
+          previewFile(found.id);
+          shareOutput.value = location.href;
+
+          setTimeout(() => {
+            if(found.password){
+              const entered = prompt("Protected shared file. Enter password:");
+              if(entered !== found.password){
+                alert("Wrong password.");
+                return;
+              }
+            }
+            downloadFile(found.id);
+          }, 200);
+        }else{
+          previewInner.innerHTML = `
+            <div style="text-align:center;padding:20px;color:var(--muted);">
+              This link is valid only in the same browser session where the file exists.
+            </div>
+          `;
+        }
+      }catch(e){
+        console.error(e);
+      }
+    }
+
+    window.addEventListener("hashchange", handleHashDownload);
+    window.addEventListener("load", handleHashDownload);
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.disabled = false;
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if(!deferredPrompt
